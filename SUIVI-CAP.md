@@ -4,7 +4,7 @@ Ce fichier permet de reprendre le projet dans une nouvelle conversation. État a
 
 ## Reprendre dans une autre conversation
 
-1. Joindre `Cap-projet-et-cle.zip` (dossier Cap du Drive ; tout y est sauf le modèle vocal, que `voix.sh` retélécharge), ou donner le dépôt GitHub **et** la clé `cle/`, qui n'est pas dans le dépôt.
+1. Joindre `Cap-1.1-projet-et-cle.zip` (dossier Cap du Drive ; tout y est sauf le modèle vocal, que `voix.sh` retélécharge), ou donner le dépôt GitHub **et** la clé `cle/`, qui n'est pas dans le dépôt.
 2. Écrire par exemple : « Voici mon application Cap. Lis SUIVI-CAP.md, puis corrige ceci : … », avec une capture d'écran si possible.
 3. Pour chaque nouvelle version : augmenter `versionCode` et `versionName` dans `app/build.gradle`, signer avec la **même clé**, puis installer par-dessus l'ancienne. Ne pas désinstaller Cap, sinon les données sont perdues (faire une sauvegarde avant, dans Réglages).
 
