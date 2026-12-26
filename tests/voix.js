@@ -1,0 +1,2 @@
+const L=require('./lib'),fs=require('fs');const R=JSON.parse(fs.readFileSync(process.argv[2]));
+L.run({voix:async()=>{const s=await L.demo();const p=await L.open({s});let ok=0,o='';for(const[a,b]of R){const f=async x=>p.evaluate(([x,s])=>{capT.S=JSON.parse(s);capT.save();return capRun(x)+''},[x,JSON.stringify(s)]);const c=await p.evaluate(x=>capT.fixv(x),b),A=await f(a),B=await f(c);if(A.toLowerCase()===B.toLowerCase())ok++;else o+='\n '+a+'\n   entendu '+c+'\n   voulu   '+A+'\n   rangé   '+B}return ok+' sur '+R.length+' identiques'+o}});

@@ -1,0 +1,41 @@
+plugins { id 'com.android.application' }
+def kp = new Properties()
+def kf = rootProject.file('cle/cle.properties')
+if (kf.exists()) kf.withInputStream { kp.load(it) }
+android {
+  namespace 'app.cap.perso'
+  compileSdk 36
+  defaultConfig {
+    applicationId 'app.cap.perso'
+    minSdk 29
+    targetSdk 36
+    versionCode 1
+    versionName '1.0'
+    testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+  }
+  buildFeatures { buildConfig true }
+  signingConfigs { cap { if (kf.exists()) { storeFile rootProject.file('cle/cap.p12'); storePassword kp.motdepasse; keyAlias 'cap'; keyPassword kp.motdepasse } } }
+  buildTypes {
+    debug { ndk { abiFilters 'x86_64' } }
+    release { signingConfig signingConfigs.cap; minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard.pro'; ndk { abiFilters(project.findProperty('abi') ?: 'arm64-v8a') } }
+  }
+  sourceSets { main { assets.srcDirs = ['src/main/assets', layout.buildDirectory.dir('web').get().asFile] } }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+  androidResources { noCompress 'mdl', 'fst', 'int', 'ie', 'dubm', 'mat' }
+  testOptions { unitTests { includeAndroidResources = true } }
+  lint { abortOnError true; warningsAsErrors false }
+}
+def copieWeb = tasks.register('copieWeb', Copy) { from rootProject.file('web'); into layout.buildDirectory.dir('web/web'); if (project.hasProperty('nu')) { exclude 'img/**', 'style.css'; filesMatching('app.js') { filter { it.replace('<img ', '<i ').replace("createElement('img')", "createElement('i')") } } } }
+tasks.named('copieWeb') { doFirst { delete layout.buildDirectory.dir('web') }; outputs.upToDateWhen { false } }
+tasks.named('preBuild') { dependsOn copieWeb }
+dependencies {
+  implementation 'androidx.webkit:webkit:1.14.0'
+  implementation 'androidx.biometric:biometric:1.1.0'
+  implementation 'androidx.core:core:1.17.0'
+  implementation 'androidx.activity:activity:1.11.0'
+  implementation 'androidx.fragment:fragment:1.8.9'
+  implementation 'net.java.dev.jna:jna:5.18.1@aar'
+  implementation 'com.alphacephei:vosk-android:0.3.75@aar'
+  androidTestImplementation 'androidx.test:runner:1.7.0'
+  androidTestImplementation 'androidx.test.ext:junit:1.3.0'
+}

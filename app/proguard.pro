@@ -1,0 +1,4 @@
+-keepclassmembers class * { @android.webkit.JavascriptInterface <methods>; }
+-keep class com.sun.jna.** { *; }
+-keep class org.vosk.** { *; }
+-dontwarn java.awt.**

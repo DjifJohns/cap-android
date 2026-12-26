@@ -1,0 +1,11 @@
+cle/
+*.p12
+*.jks
+*.keystore
+local.properties
+.gradle/
+build/
+livraison/
+tests/sortie/
+app/src/main/assets/voix-fr/
+*.apk

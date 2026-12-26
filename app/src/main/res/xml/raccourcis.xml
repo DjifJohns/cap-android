@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+  <shortcut android:shortcutId="parler" android:enabled="true" android:icon="@drawable/r_mic" android:shortcutShortLabel="@string/parler"><intent android:action="android.intent.action.VIEW" android:targetPackage="app.cap.perso" android:targetClass="app.cap.perso.MainActivity"><extra android:name="go" android:value="mic"/></intent></shortcut>
+  <shortcut android:shortcutId="ajouter" android:enabled="true" android:icon="@drawable/r_plus" android:shortcutShortLabel="@string/ajouter"><intent android:action="android.intent.action.VIEW" android:targetPackage="app.cap.perso" android:targetClass="app.cap.perso.MainActivity"><extra android:name="go" android:value="add"/></intent></shortcut>
+</shortcuts>

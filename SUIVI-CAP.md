@@ -1,0 +1,70 @@
+# Suivi de Cap
+
+Ce fichier permet de reprendre le projet dans une nouvelle conversation. État au 26 décembre 2026 : **version 1.0 livrée, pas encore essayée sur le vrai téléphone**.
+
+## Reprendre dans une autre conversation
+
+1. Joindre `Cap-projet-et-cle.zip` (dossier Cap du Drive ; tout y est sauf le modèle vocal, que `voix.sh` retélécharge), ou donner le dépôt GitHub **et** la clé `cle/`, qui n'est pas dans le dépôt.
+2. Écrire par exemple : « Voici mon application Cap. Lis SUIVI-CAP.md, puis corrige ceci : … », avec une capture d'écran si possible.
+3. Pour chaque nouvelle version : augmenter `versionCode` et `versionName` dans `app/build.gradle`, signer avec la **même clé**, puis installer par-dessus l'ancienne. Ne pas désinstaller Cap, sinon les données sont perdues (faire une sauvegarde avant, dans Réglages).
+
+## Le besoin
+
+Une application personnelle et professionnelle pour Android (Galaxy S23 Ultra), utilisable hors ligne et surtout **à la voix** : on parle, Cap range. Tâches, agenda, finances, projets, objectifs, habitudes, rappels et rapports, pour ne rien oublier.
+
+## Déroulement et décisions
+
+| Étape | Demande | Décision |
+|---|---|---|
+| 1. Plan | Application complète, bien dessinée, plan validé avant de lancer | Recherche, plan, puis maquette avant tout développement |
+| 2. Nom | Une bonne proposition de nom | **Cap** |
+| 3. Voix | Donner des instructions audio | Bouton « Parler » partout ; une phrase peut contenir plusieurs demandes |
+| 4. Design | Boutons 3D, rendu plus propre | Boutons en relief, dégradé bleu-violet, police Geist |
+| 5. Agenda | Vues semaine et mois, Google Agenda | Synchronisation dans les deux sens par l'agenda du téléphone |
+| 6. Suivi | Objectifs, projets, aucun oubli | Objectifs par étapes, montant, nombre, pourcentage ou projet |
+| 7. Rapports | Par jour, mois ou période | Rapports sur toute période, export PDF et Excel |
+| 8. Images | S'inspirer de l'application d'habitudes Streaks | Images 3D par type de tâche, anneaux de progression |
+| 9. Habitudes | Les ajouter | Habitudes quotidiennes, certains jours ou x fois par semaine |
+| 10. Lancement | Bien vérifier avant l'envoi | Application Android native, testée puis livrée en 1.0 |
+| 11. Sauvegarde | Dépôt public, Drive, fichier de suivi | Clé de signature **exclue** du dépôt public, gardée dans le Drive privé |
+
+Autres choix : montants en FCFA ; comptes Espèces, Banque, Airtel Money et Moov Money ; aucune permission internet ; données chiffrées sur le téléphone avec 7 copies quotidiennes ; verrou par empreinte ou code, facultatif ; sauvegarde protégée par mot de passe.
+
+## Travail réalisé
+
+- **Interface** (`web/`) : accueil, tâches, agenda, objectifs, finances, projets, habitudes, rapports, réglages, premier démarrage.
+- **Compréhension des phrases** (`web/app.js`) : dates, heures, montants, répétitions, comptes, catégories, transferts, dettes, corrections, questions.
+- **Partie Android** (`app/src/main/java/app/cap/perso/`) :
+  - `MainActivity` : page, pont `CapN`, verrou, autorisations, partage
+  - `Coffre` : stockage chiffré et copies
+  - `Rappels`, `Alarme`, `Reveil` : notifications à l'heure, boutons « Fait » et « Dans 10 min », reprise après redémarrage
+  - `Agenda` : agenda du téléphone ; Cap ne supprime que ce que Cap a créé
+  - `Micro` : reconnaissance du téléphone, sinon Vosk français embarqué
+- **Tests** (`tests/`) : voir `LISEZ-MOI.md`.
+
+## Vérifié
+
+- Android 14 virtuel : démarrage, dictée simulée, réouverture avec données conservées, rappel reçu à la minute avec Cap fermée, bouton « Fait », agenda, PDF et partage, verrou par code, ouverture du micro hors ligne.
+- Version optimisée essayée dans sa variante pour téléphone virtuel. Le fichier livré est la même application compilée pour les vrais téléphones (arm64) : signature, alignement et contenu contrôlés, mais il n'a pas été exécuté.
+- Tests de l'interface : tous passés.
+
+## Pas encore vérifié
+
+- Vrai Samsung (surtout la mise en veille), vraie voix, vrai compte Google Agenda, empreinte.
+- Rappels après un redémarrage complet du téléphone, et raccourcis de l'icône.
+
+## Points connus
+
+- Voix hors ligne : 35 phrases sur 44 rangées à l'identique avec une voix de synthèse. « Cinq mille » a parfois été compris « cent mille » : toujours relire le montant.
+- En mode Automatique, la voix peut passer par le service de Google ou de Samsung. Réglages > Voix > « Toujours hors ligne » l'évite.
+- Rendez-vous mensuel le 29 ou le 30 : Google Agenda saute février, Cap garde le dernier jour du mois.
+
+## Suite proposée
+
+1. Installer la 1.0, toucher Réglages > Tester un rappel, dicter quelques phrases.
+2. Noter ce qui est mal compris ou mal affiché.
+3. Corriger dans une version 1.1.
+
+## Construire (pour le développeur)
+
+JDK 21, SDK Android 36, AGP 8.13.2. Copier la clé dans `cle/`, lancer `sh voix.sh` si le modèle vocal manque, puis `gradle assembleRelease lintRelease`. Résultat : `app/build/outputs/apk/release/app-release.apk`. Essai sur émulateur : ajouter `-Pabi=x86_64`. Tests : Node et Playwright.
