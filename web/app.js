@@ -410,7 +410,7 @@ const FX=[[/(\p{L})' /gu,"$1'"],[/rendez vous/gi,'rendez-vous'],[/\b(rappelle|mo
  [/^transferts? (?=.*(?:francs?|mille|million))/i,'transfère '],[/^(?:cru|crue|cri|créé|créer|crée) un projet/i,'crée un projet'],[/^(?:moi |ou |où )?j'en suis$/i,"où j'en suis"],
  [/\bj'ai (achet|pay|dépens|donn|envoy|retir|vers|dépos|prêt|vir|emprunt|rembours|termin|transfér)er\b/gi,"j'ai $1é"],[/\bdit (?=mille|millions?\b)/gi,'dix '],[/(?<!\b(?:dizaines?|centaines?|plein|cent|mille) )\bde (?=millions\b)/gi,'deux '],[/\bdeux deux millions/gi,'de deux millions'],
  [/\b(vingt|trente|quarante|cinquante|soixante)([- ](?:et )?(?:une?|deux|trois|quatre|cinq|six|sept|huit|neuf)) cents? mille\b/gi,'$1$2 mille'],[/\bla dernière dépenses\b/gi,'la dernière dépense']];
-const fixv=t=>{for(const[a,b]of FX)t=t.replace(a,b);return t[0]?t[0].toUpperCase()+t.slice(1):t};let jour0=T(),micW=0;const micEv=o=>{if(o.t)o.t=fixv(o.t);if(lis!==1&&o.s!=='perm')return;if(o.s==='ready'||o.s==='again'){const h=$('sh').querySelector('h2,h1');if(h)h.textContent=o.s==='again'?'Un instant':'Je vous écoute';if($('live')&&!text)$('live').textContent=o.s==='again'?'Sans réseau, je passe au micro hors ligne…':'Parlez…'}else if(o.s==='part'){setT(o.t);if($('live'))$('live').textContent=o.t}else if(o.s==='final'){if(o.t)setT(o.t);if(text.trim())done();else quiet()}else if(o.s==='perm'){lis=0;micW=1;NV.ask('mic')}else if(o.s==='none')quiet();else blocked()};
+const fixv=t=>{for(const[a,b]of FX)t=t.replace(a,b);return t[0]?t[0].toUpperCase()+t.slice(1):t};let jour0=T(),micW=0;const micEv=o=>{if(o.t)o.t=fixv(o.t);if(lis!==1&&o.s!=='perm')return;if(o.s!=='again')clearTimeout(gm);if(o.s==='ready'||o.s==='again'){const h=$('sh').querySelector('h2,h1');if(h)h.textContent=o.s==='again'?'Un instant':'Je vous écoute';if($('live')&&!text)$('live').textContent=o.s==='again'?'Je passe au micro intégré…':'Parlez…'}else if(o.s==='part'){setT(o.t);if($('live'))$('live').textContent=o.t}else if(o.s==='final'){if(o.t)setT(o.t);if(text.trim())done();else quiet()}else if(o.s==='perm'){lis=0;micW=1;NV.ask('mic')}else if(o.s==='none')quiet();else blocked()};
 const quiet=()=>{lis=0;ear('Je n\'ai rien entendu','Touchez le micro et réessayez.');$('sh').querySelector('.wv').hidden=true;const b=$('stop');b.id='again';b.classList.remove('dn');b.innerHTML=ic('mic',40);b.setAttribute('aria-label','Réessayer');b.nextElementSibling.textContent='Réessayer'};
 
 /* ---- Écrans ---- */
@@ -497,13 +497,13 @@ const shut=()=>{hush();ed=null;$('sheet').classList.remove('on')};
 const under=()=>{if(!text.trim()){$('say')?.focus();return}const v=text;setT('');run(v)};
 
 /* ---- Micro ---- */
-let lis=0,rec=null,sim=0,base='';const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let lis=0,gm=0,rec=null,sim=0,base='';const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const hush=()=>{clearInterval(sim);sim=0;const l=lis;lis=0;try{if(l===1)NV.micStop(0);if(l===2)rec.abort()}catch{}};
 const ear=(st,ph)=>{$('sh').innerHTML=head(st)+`<div class="ear"><p id="live" aria-live="polite">${ph}</p><div class="wv">${'<i></i>'.repeat(9)}</div><button class="k hot dn" id="stop" aria-label="Terminer">${ic('stop',34)}</button><small>Touchez pour terminer</small></div>`;on()};
 const blocked=()=>{lis=0;$('sh').innerHTML=head('Micro indisponible')+`<p style="margin:14px 0 18px">Je n'arrive pas à utiliser le micro pour le moment. Vous pouvez dicter avec le petit micro de votre clavier.</p><div style="display:grid;gap:12px"><button class="k pri" id="kb">${ic('kb')}Dicter avec le clavier</button><button class="k" id="again">${ic('mic')}Réessayer</button></div>`;on()};
 const done=()=>{hush();if(text.trim())under();else wopen()};
 const talk=()=>{drafts=[];setT('');base='';
- if(NV){ear('Un instant','Le micro se prépare…');lis=1;NV.mic(S.cfg.mic);return}
+ if(NV){ear('Un instant','Le micro se prépare…');lis=1;clearTimeout(gm);gm=setTimeout(()=>{if(lis===1){hush();blocked()}},20000);NV.mic(S.cfg.mic);return}
  if(!SR)return blocked();
  try{const r=rec=new SR();r.lang='fr-FR';r.interimResults=true;r.continuous=false;let bad=0;ear('Je vous écoute','Parlez…');lis=2;
   const w=setTimeout(()=>{if(rec===r&&lis===2&&!r.ok){bad=1;try{r.abort()}catch{}blocked()}},9000);

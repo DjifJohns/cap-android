@@ -57,4 +57,15 @@ public class TelephoneTest {
   @Test public void voix() throws Exception {
     File d = Micro.preparer(c); try (org.vosk.Model m = new org.vosk.Model(d.getPath()); org.vosk.Recognizer r = new org.vosk.Recognizer(m, 16000f); InputStream i = InstrumentationRegistry.getInstrumentation().getContext().getAssets().open("a.wav")) { i.skip(44); byte[] b = new byte[4096]; StringBuilder s = new StringBuilder(); for (int n; (n = i.read(b)) > 0; ) if (r.acceptWaveForm(b, n)) s.append(r.getResult()); s.append(r.getFinalResult()); assertTrue(s.toString(), s.toString().contains("fournisseur")); }
   }
+  /** Un service vocal muet, comme sur certains Samsung : Cap doit passer seul au micro intégré. */
+  void muet(String moteur, String reglage) throws Exception {
+    var i = InstrumentationRegistry.getInstrumentation(); i.getUiAutomation().grantRuntimePermission(c.getPackageName(), "android.permission.RECORD_AUDIO");
+    java.util.List<String> dit = java.util.Collections.synchronizedList(new java.util.ArrayList<>()); Micro[] m = new Micro[1];
+    i.runOnMainSync(() -> m[0] = new Micro(c, (s, t) -> dit.add(s)) { @Override boolean reseau() { return true; } });
+    long t0 = System.currentTimeMillis(); i.runOnMainSync(() -> m[0].ecouter(reglage)); for (int k = 0; k < 600 && !dit.contains("ready"); k++) Thread.sleep(250); long t1 = System.currentTimeMillis() - t0;
+    android.util.Log.i("CapT", moteur + " " + dit + " " + t1 + " ms"); assertTrue(dit.toString(), dit.contains("ready")); assertEquals("[again, ready]", dit.toString()); assertTrue("moteur noté muet", Rappels.pref(c).contains("muet-" + moteur));
+    i.runOnMainSync(() -> m[0].arreter(false)); dit.clear(); i.runOnMainSync(() -> m[0].ecouter(reglage)); for (int k = 0; k < 600 && !dit.contains("ready"); k++) Thread.sleep(250); assertEquals("[ready]", dit.toString());
+    i.runOnMainSync(() -> m[0].pause()); assertEquals("[ready, none]", dit.toString());
+  }
+  @Test public void microMuet() throws Exception { muet("tel", "auto"); }
 }

@@ -1,6 +1,6 @@
 # Suivi de Cap
 
-Ce fichier permet de reprendre le projet dans une nouvelle conversation. État au 26 décembre 2026 : **version 1.0 livrée, pas encore essayée sur le vrai téléphone**.
+Ce fichier permet de reprendre le projet dans une nouvelle conversation. État au 26 décembre 2026 : **version 1.1 livrée** (correction du micro), à confirmer sur le vrai téléphone.
 
 ## Reprendre dans une autre conversation
 
@@ -48,6 +48,11 @@ Autres choix : montants en FCFA ; comptes Espèces, Banque, Airtel Money et Moov
 - Version optimisée essayée dans sa variante pour téléphone virtuel. Le fichier livré est la même application compilée pour les vrais téléphones (arm64) : signature, alignement et contenu contrôlés, mais il n'a pas été exécuté.
 - Tests de l'interface : tous passés.
 
+## Versions
+
+- **1.0** : s'ouvre bien sur le Galaxy S23 Ultra, mais « Parler » restait bloqué sur « Le micro se prépare… ».
+- **1.1** : si le service vocal du téléphone ne répond pas en 2,5 s, Cap passe au micro intégré, puis évite ce service pendant un jour. L'écran ne peut plus attendre plus de 20 s. Une fenêtre système devant Cap ne fige plus l'écoute. Reproduit et testé avec un service vocal muet (`TelephoneTest#microMuet`, `tests/muet.js`). La cause exacte sur le S23 est déduite du code, pas mesurée.
+
 ## Pas encore vérifié
 
 - Vrai Samsung (surtout la mise en veille), vraie voix, vrai compte Google Agenda, empreinte.
@@ -61,9 +66,9 @@ Autres choix : montants en FCFA ; comptes Espèces, Banque, Airtel Money et Moov
 
 ## Suite proposée
 
-1. Installer la 1.0, toucher Réglages > Tester un rappel, dicter quelques phrases.
+1. Installer la 1.1, toucher Réglages > Tester un rappel, dicter quelques phrases.
 2. Noter ce qui est mal compris ou mal affiché.
-3. Corriger dans une version 1.1.
+3. Corriger dans une version 1.2.
 
 ## Construire (pour le développeur)
 

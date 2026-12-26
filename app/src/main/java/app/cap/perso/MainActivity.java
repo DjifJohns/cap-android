@@ -65,7 +65,7 @@ public final class MainActivity extends FragmentActivity {
   private void aller(Intent i) { String g = i == null ? null : i.getStringExtra("go"); aller = g == null ? "" : g; if (i != null) i.removeExtra("go"); }
   @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); aller(i); }
   @Override protected void onResume() { super.onResume(); vivante = this; if (verrou() && !ouvert) { if (!demandeEnCours) identifier(); } else if (pret) reprise(aller); }
-  @Override protected void onPause() { super.onPause(); micro.arreter(false); vider(); }
+  @Override protected void onPause() { super.onPause(); micro.pause(); vider(); }
   @Override protected void onStop() { super.onStop(); parti = SystemClock.elapsedRealtime(); vider(); }
   @Override protected void onStart() { super.onStart(); if (verrou() && ouvert && parti > 0 && SystemClock.elapsedRealtime() - parti > 60_000) fermer(); }
   @Override protected void onDestroy() { if (vivante == this) vivante = null; micro.arreter(false); vider(); disque.shutdown(); racine.removeView(w); w.destroy(); super.onDestroy(); }
