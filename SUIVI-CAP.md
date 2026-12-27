@@ -1,10 +1,10 @@
 # Suivi de Cap
 
-Ce fichier permet de reprendre le projet dans une nouvelle conversation. État au 26 décembre 2026 : **version 1.2 livrée** (catégories automatiques) ; dictée d'une dépense réussie sur le Galaxy S23 Ultra.
+Ce fichier permet de reprendre le projet dans une nouvelle conversation. État au 27 décembre 2026 : **version 1.3 livrée** (comptes courant et épargne, revenus réguliers) ; dictée d'une dépense réussie sur le Galaxy S23 Ultra.
 
 ## Reprendre dans une autre conversation
 
-1. Joindre `Cap-1.2-projet-et-cle.zip` (dossier Cap du Drive ; tout y est sauf le modèle vocal, que `voix.sh` retélécharge), ou donner le dépôt GitHub **et** la clé `cle/`, qui n'est pas dans le dépôt.
+1. Joindre `Cap-1.3-projet-et-cle.zip` (dossier Cap du Drive ; tout y est sauf le modèle vocal, que `voix.sh` retélécharge), ou donner le dépôt GitHub **et** la clé `cle/`, qui n'est pas dans le dépôt.
 2. Écrire par exemple : « Voici mon application Cap. Lis SUIVI-CAP.md, puis corrige ceci : … », avec une capture d'écran si possible.
 3. Pour chaque nouvelle version : augmenter `versionCode` et `versionName` dans `app/build.gradle`, signer avec la **même clé**, puis installer par-dessus l'ancienne. Ne pas désinstaller Cap, sinon les données sont perdues (faire une sauvegarde avant, dans Réglages).
 
@@ -53,6 +53,7 @@ Autres choix : montants en FCFA ; comptes Espèces, Banque, Airtel Money et Moov
 - **1.0** : s'ouvre bien sur le Galaxy S23 Ultra, mais « Parler » restait bloqué sur « Le micro se prépare… ».
 - **1.1** : si le service vocal du téléphone ne répond pas en 2,5 s, Cap passe au micro intégré, puis évite ce service pendant un jour. L'écran ne peut plus attendre plus de 20 s. Une fenêtre système devant Cap ne fige plus l'écoute. Reproduit et testé avec un service vocal muet (`TelephoneTest#microMuet`, `tests/muet.js`). La cause exacte sur le S23 est déduite du code, pas mesurée.
 - **1.2** : Cap crée seul une catégorie quand il reconnaît un thème nouveau (12 thèmes, table `THM` dans `web/app.js`). Mot inconnu : bouton « Choisir ou créer une catégorie », puis Cap s'en souvient. Catégories ajoutées : renommer ou supprimer dans Réglages. Les dépenses déjà dans « Autre » sont reclassées une fois au premier lancement. Le premier mot reconnu l'emporte (« taxi du marché » va dans Transport). Tests : `tests/categories.js`.
+- **1.3** : « Banque » est séparée en compte courant et compte épargne (Cap demande où va l'argent déjà noté, `accTo`). Revenus de chaque mois (`S.mens`) : réglés une fois, ajoutés seuls au jour dit, rattrapés si Cap est restée fermée, jamais deux fois. Versements attendus (`S.deps`) : Cap demande chaque jour prévu, l'argent n'entre qu'après « Reçu » (accueil, notification ou voix) ; décompte par mois. Aucun montant réel n'est écrit dans le code. Tests : `tests/revenus.js`.
 
 ## Pas encore vérifié
 
@@ -67,7 +68,7 @@ Autres choix : montants en FCFA ; comptes Espèces, Banque, Airtel Money et Moov
 
 ## Suite proposée
 
-1. Installer la 1.2, toucher Réglages > Tester un rappel, dicter quelques phrases.
+1. Installer la 1.3 et répondre à la question sur « Banque » dans Finances, toucher Réglages > Tester un rappel, dicter quelques phrases.
 2. Noter ce qui est mal compris ou mal affiché.
 3. Corriger dans une version 1.3.
 

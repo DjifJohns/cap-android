@@ -50,8 +50,8 @@ final class Rappels {
     canaux(c); String k = x.optString("k"), go = x.optString("go");
     PendingIntent ouvrir = PendingIntent.getActivity(c, num(k), new Intent(c, MainActivity.class).setAction("ouvrir").setData(Uri.parse("cap:" + Uri.encode(k))).putExtra("go", go).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     Notification.Builder b = new Notification.Builder(c, canal).setSmallIcon(R.drawable.n_cap).setColor(0xFF2440C4).setContentTitle(x.optString("t")).setContentText(x.optString("b")).setStyle(new Notification.BigTextStyle().bigText(x.optString("b"))).setContentIntent(ouvrir).setAutoCancel(true).setShowWhen(true).setWhen(x.optLong("at")).setCategory(Notification.CATEGORY_REMINDER);
-    if (x.optInt("a") == 1) b.addAction(new Notification.Action.Builder(null, "Fait", geste(c, "fait", x)).build());
-    if (k.startsWith("t:") || k.startsWith("h:") || k.startsWith("e:")) b.addAction(new Notification.Action.Builder(null, "Dans 10 min", geste(c, "plus", x)).build());
+    if (x.optInt("a") == 1) b.addAction(new Notification.Action.Builder(null, x.optString("al", "Fait"), geste(c, "fait", x)).build());
+    if (k.startsWith("t:") || k.startsWith("h:") || k.startsWith("e:") || k.startsWith("v:")) b.addAction(new Notification.Action.Builder(null, "Dans 10 min", geste(c, "plus", x)).build());
     c.getSystemService(NotificationManager.class).notify(num(k), b.build());
   }
   static synchronized void plusTard(Context c, JSONObject x) throws Exception { JSONObject o = lire(c); JSONArray z = o.optJSONArray("Z"); if (z == null) z = new JSONArray(); x.put("at", System.currentTimeMillis() + 600_000L); z.put(x); o.put("Z", z); Coffre.ecrire(c, "rappels.dat", o.toString()); armer(c, o); }
