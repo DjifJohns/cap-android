@@ -27,6 +27,7 @@ Le code est déjà dans `web/app.js` : il suffira de construire l'APK.
 - **Quantité x prix** : seulement avec « chacun », « pièce » ; le total dit l'emporte, avec « À vérifier » s'il ne correspond pas.
 - **Étapes** : « et après j'irai… » crée un rendez-vous par étape, une heure plus tard si l'heure n'est pas dite.
 - **Intitulés** (`net`) sans mots de remplissage ; mots vagues (`VAGUE`) jamais appris pour le classement ; « Ok » en début de phrase ignoré.
+- **Dons** : « J'ai donné 5 000 francs… » et « sortis du compte Airtel Money » sont compris comme une dépense.
 - Tests : `tests/consignes.js`. Page entière : essayée avec une base simulée et la vraie base, sur petit et grand écran.
 
 ### Reste à faire
