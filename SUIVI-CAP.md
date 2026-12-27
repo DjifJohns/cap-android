@@ -8,6 +8,16 @@ Ce fichier permet de reprendre le projet dans une nouvelle conversation. État a
 2. Écrire par exemple : « Voici mon application Cap. Lis SUIVI-CAP.md, puis corrige ceci : … », avec une capture d'écran si possible.
 3. Pour chaque nouvelle version : augmenter `versionCode` et `versionName` dans `app/build.gradle`, signer avec la **même clé**, puis installer par-dessus l'ancienne. Ne pas désinstaller Cap, sinon les données sont perdues (faire une sauvegarde avant, dans Réglages).
 
+## Page de suivi (artefact)
+
+Depuis le 27 décembre 2026, Cap s'utilise et se corrige d'abord dans une page privée, l'artefact « Cap, tableau de bord ». L'application Android sera mise à jour plus tard, quand tout sera validé.
+
+- La page fait tourner le **même code** que l'application (`web/`), avec `artefact/pont.js` à la place du téléphone (base privée, dictée, téléchargements) et `artefact/tableau.js` pour le tableau de bord et le suivi. Dans `web/app.js`, `WEB` masque ce qui n'existe que sur le téléphone.
+- Fichiers à envoyer : tout `web/`, puis `artefact/` par-dessus.
+- Base de la page : `cap/etat` (données), `copies` (une par jour), `modifs` (demandes, réponse dans `r`), `tests`, `phrases` (phrase dite `p`, rangement `r`, corrections `c`, avis `v`, ce qu'il fallait `a`).
+- **Pour préparer une nouvelle version :** lire `phrases`, `modifs` et `tests`, transformer les corrections en règles de rangement et en tests, corriger `web/app.js`, mettre la page à jour, puis seulement construire l'APK.
+- Jamais de données personnelles dans ce dépôt.
+
 ## Le besoin
 
 Une application personnelle et professionnelle pour Android (Galaxy S23 Ultra), utilisable hors ligne et surtout **à la voix** : on parle, Cap range. Tâches, agenda, finances, projets, objectifs, habitudes, rappels et rapports, pour ne rien oublier.

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cap, tableau de bord</title>
+<meta name="claude:search" content="Tableau de bord privé de l'application Cap : argent, comptes, dépenses, versements à valider, tâches et agenda. On y utilise Cap à la voix ou au clavier, on coche les tests et on note les modifications à faire avant la prochaine version Android. Panneau de Cap à gauche, chiffres et graphiques à droite. Autres noms : suivi Cap, finances personnelles, dashboard.">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="tableau.css"></head>
+<body>
+<claude-header id="w-top"><b id="w-nom">Cap</b><div id="w-tabs" role="tablist" aria-label="Vues">
+<button role="tab" data-v="cap">Cap</button><button role="tab" data-v="tableau">Tableau</button><button role="tab" data-v="suivi">Suivi</button></div><small id="w-etat" role="status">Chargement…</small></claude-header>
+<div id="w-main">
+<div id="w-cap"><main id="app"><div id="view"></div>
+<div id="dock"><div id="talk"><button id="pen" class="k" aria-label="Écrire une phrase"></button><button id="mic" class="k hot"></button></div><nav id="nav" aria-label="Écrans"></nav></div>
+<div id="toast" role="status"><span id="tt"></span><button id="undo">Annuler</button></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-label="Fiche"><div id="sh"></div></div></main></div>
+<section id="w-tableau" aria-label="Tableau de bord"><p class="w-att">Vos données arrivent…</p></section>
+<section id="w-suivi" aria-label="Tests et modifications"></section>
+</div>
+<div id="w-toast" role="status"><span></span><button>Annuler</button></div>
+<script src="pont.js"></script>
+</body></html>
