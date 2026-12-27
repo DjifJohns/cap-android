@@ -1,6 +1,6 @@
 # Suivi de Cap
 
-Ce fichier permet de reprendre le projet dans une nouvelle conversation. État au 27 décembre 2026 : **version 1.3 livrée** (comptes courant et épargne, revenus réguliers) ; dictée d'une dépense réussie sur le Galaxy S23 Ultra.
+Ce fichier permet de reprendre le projet dans une nouvelle conversation. État au 27 décembre 2026 : **version 1.3 livrée** (comptes courant et épargne, revenus réguliers) ; dictée d'une dépense réussie sur le Galaxy S23 Ultra. Depuis, tout avance dans la **page de suivi** ; ses changements ne sont pas encore dans l'application Android.
 
 ## Reprendre dans une autre conversation
 
@@ -17,6 +17,23 @@ Depuis le 27 décembre 2026, Cap s'utilise et se corrige d'abord dans une page p
 - Base de la page : `cap/etat` (données), `copies` (une par jour), `modifs` (demandes, réponse dans `r`), `tests`, `phrases` (phrase dite `p`, rangement `r`, corrections `c`, avis `v`, ce qu'il fallait `a`).
 - **Pour préparer une nouvelle version :** lire `phrases`, `modifs` et `tests`, transformer les corrections en règles de rangement et en tests, corriger `web/app.js`, mettre la page à jour, puis seulement construire l'APK.
 - Jamais de données personnelles dans ce dépôt.
+
+### Fait dans la page, à porter dans la prochaine version Android
+
+Le code est déjà dans `web/app.js` : il suffira de construire l'APK.
+
+- **Compte par défaut** : une dépense sans compte précisé sort du compte courant, puis de l'épargne ; elle est coupée en deux lignes liées (`sp`) si le compte courant ne suffit pas. Réglage `cfg.ord`, dans Réglages > Dépenses sans compte précisé. Tests : `tests/comptes.js`.
+- **Listes d'achats** (`liste`) : une dépense par article, total annoncé.
+- **Quantité x prix** : seulement avec « chacun », « pièce » ; le total dit l'emporte, avec « À vérifier » s'il ne correspond pas.
+- **Étapes** : « et après j'irai… » crée un rendez-vous par étape, une heure plus tard si l'heure n'est pas dite.
+- **Intitulés** (`net`) sans mots de remplissage ; mots vagues (`VAGUE`) jamais appris pour le classement ; « Ok » en début de phrase ignoré.
+- Tests : `tests/consignes.js`. Page entière : essayée avec une base simulée et la vraie base, sur petit et grand écran.
+
+### Reste à faire
+
+- Essayer les listes avec une vraie voix, puis cocher les tests dans la page.
+- Lire `phrases` et `modifs` avant chaque reprise.
+- Quand tout convient : version 1.4 (`versionCode` 5), même clé, puis transfert des données de la page vers le téléphone par une sauvegarde.
 
 ## Le besoin
 
