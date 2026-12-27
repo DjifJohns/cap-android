@@ -28,7 +28,7 @@ Le code est déjà dans `web/app.js` : il suffira de construire l'APK.
 - **Étapes** : « et après j'irai… » crée un rendez-vous par étape, une heure plus tard si l'heure n'est pas dite.
 - **Intitulés** (`net`) sans mots de remplissage ; mots vagues (`VAGUE`) jamais appris pour le classement ; « Ok » en début de phrase ignoré.
 - **Dons** : « J'ai donné 5 000 francs… » et « sortis du compte Airtel Money » sont compris comme une dépense.
-- **Dépenses de chaque mois** (`S.mens` avec `k:-1`) : dîme, loyer, envoi à la famille… Ajoutées seules au jour dit, après les revenus du même jour, une seule fois, et rattrapées si Cap est restée fermée. Finances > Chaque mois, ou à la voix (`mensDep`). Tests : `tests/mensuel.js`.
+- **Dépenses de chaque mois** (`S.mens` avec `k:-1`) : dîme, loyer, envoi à la famille… Ajoutées seules au jour dit, après les revenus du même jour, une seule fois, et rattrapées si Cap est restée fermée. Jour fixe, ou jour de semaine qui suit une date (`js` : « le dimanche qui suit le 25 », toujours après le 25, parfois le mois suivant ; `mq` garde le mois compté). Finances > Chaque mois, ou à la voix (`mensDep`). Tests : `tests/mensuel.js`.
 - **Rubrique « Offrande à l'Éternel »** (`OFF`) : offrandes, dîmes, quêtes, église ; « Dons et cadeaux » garde les cadeaux.
 - Tests : `tests/consignes.js`. Page entière : essayée avec une base simulée et la vraie base, sur petit et grand écran.
 
