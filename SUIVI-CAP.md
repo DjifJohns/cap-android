@@ -30,6 +30,7 @@ Le code est déjà dans `web/app.js` : il suffira de construire l'APK.
 - **Dons** : « J'ai donné 5 000 francs… » et « sortis du compte Airtel Money » sont compris comme une dépense.
 - **Dépenses de chaque mois** (`S.mens` avec `k:-1`) : dîme, loyer, envoi à la famille… Ajoutées seules au jour dit, après les revenus du même jour, une seule fois, et rattrapées si Cap est restée fermée. Jour fixe, ou jour de semaine qui suit une date (`js` : « le dimanche qui suit le 25 », toujours après le 25, parfois le mois suivant ; `mq` garde le mois compté). Finances > Chaque mois, ou à la voix (`mensDep`). Tests : `tests/mensuel.js`.
 - **Rubrique « Offrande à l'Éternel »** (`OFF`) : offrandes, dîmes, quêtes, église ; « Dons et cadeaux » garde les cadeaux.
+- **Reformulations** (`redit`) : « 2 000. 600 francs » = 2 600 ; « enlève 30 000 dans Airtel Money, j'ai remis… » = une dépense sur ce compte.
 - Tests : `tests/consignes.js`. Page entière : essayée avec une base simulée et la vraie base, sur petit et grand écran.
 
 ### Reste à faire
